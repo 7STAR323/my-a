@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Until You Smile</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f2027,#1a1a2e,#000000);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  color:white;
+  position:relative;
+}
+
+/* Soft animated glow */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,0,100,0.2), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(0,150,255,0.2), transparent 40%);
+  animation:moveLight 15s ease-in-out infinite alternate;
+  z-index:0;
+}
+
+@keyframes moveLight{
+  from{ transform:translate(0,0);}
+  to{ transform:translate(-120px,-80px);}
+}
+
+/* Floating particles */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.4;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(100vh); }
+  to{ transform:translateY(-10vh); }
+}
+
+/* Content */
+.content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:25px;
+  width:90%;
+  max-width:600px;
+  padding:40px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 60px rgba(0,0,0,0.8);
+}
+
+/* Images */
+.img-wrapper{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.main-img{
+  width:240px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,0,100,0.4);
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0);}
+  50%{ transform:translateY(-20px);}
+}
+
+h2{
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+.countdown{
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:2px;
+  margin-top:10px;
+}
+
+.note{
+  margin-top:10px;
+  font-size:14px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+
+  <div class="img-wrapper">
+    <img class="main-img" src="images/hug.gif" alt="hug">
+    <img class="main-img" src="images/kisshi.gif" alt="kiss">
+  </div>
+
+  <h2>Silent waiting…</h2>
+
+  <div class="countdown" id="timer"></div>
+
+  <div class="note">
+    (Force nhi h 🥺❤️  
+    Tum apne mann se smile karo 
+    Mai wait kar raha hu)
+  </div>
+
+</div>
+
+<script>
+/* Countdown */
+let startTime = Date.now();
+
+setInterval(()=>{
+  let diff = Math.floor((Date.now() - startTime)/1000);
+
+  let hours = Math.floor(diff/3600);
+  let minutes = Math.floor((diff%3600)/60);
+  let seconds = diff%60;
+
+  document.getElementById("timer").innerHTML =
+    hours+"h "+minutes+"m "+seconds+"s<br>Until you smile 😊❤️";
+},1000);
+
+/* Background particles */
+for(let i=0;i<25;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(10+Math.random()*10)+"s";
+  p.style.opacity=Math.random();
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>

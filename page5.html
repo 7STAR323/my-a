@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Page 5</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0b0b;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  color:white;
+  position:relative;
+}
+
+/* Soft red glow background */
+body::before{
+  content:"";
+  position:absolute;
+  width:120%;
+  height:120%;
+  background:radial-gradient(circle at center, rgba(255,0,60,0.15), transparent 70%);
+  z-index:0;
+}
+
+/* Center Card */
+.card{
+  position:relative;
+  z-index:2;
+  width:420px;
+  padding:40px 35px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:0 0 50px rgba(0,0,0,0.8);
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:20px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.card p{
+  line-height:1.7;
+  font-size:14px;
+  opacity:0.9;
+}
+
+/* Button */
+button{
+  margin-top:20px;
+  padding:9px 25px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:red;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Floating Hearts */
+.floating-heart{
+  position:fixed;
+  bottom:-20px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  opacity:0.6;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:0.7;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.4);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>my mistakes</h2>
+
+  <p>
+  maine kabhi tumhe samajh nhi paya sahi se 
+  maine kabhi clearly express nhi kara mera feelings
+  maine tumhe overthink karne diya
+  maine tumhe hurt chod diya
+  mai tumhe kabhi samal nhi paya 
+  mai tumhe or hurt karta raha 
+  baar baar hurt kara 
+  tumhe support chahiye hota h or mai nhi karta hu 
+  chup ho jata hu 
+  har maan leta hu ki tumhe hurt kar rha hu 
+  per reason kuch or h ye janne ki try nhi karta hu 
+  mera behavior aacha nhi hota h 
+  mature nhi hota hu 
+  tumhe choti si choti chiz ka diyan rakhna bolti ho
+  mai nhi kar pata hu wo chiz
+  apna galti ko sudharta nhi hu 
+  </p>
+
+  <p>
+  Main perfect nahi hu
+  Per tumhe hurt karna kabhi intention nhi tha
+  or sab galti ko accept karta hu ki h meri galti
+  </p>
+
+  <button onclick="location.href='page6.html'">Next →</button>
+
+</div>
+
+<script>
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "floating-heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  heart.style.fontSize = (14 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>

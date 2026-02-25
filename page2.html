@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Page 2</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial, sans-serif;
+  color:white;
+  overflow-y:auto;
+  position:relative;
+}
+
+/* ===== HUGE SMOOTH HEARTBEAT BACKGROUND ===== */
+.bg-svg{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:2000px;
+  z-index:0;
+  pointer-events:none;
+  animation:pulse 6s ease-in-out infinite;
+}
+
+/* Glow Heartbeat Line */
+#line{
+  fill:none;
+  stroke:#ff0000;
+  stroke-width:20;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:
+    drop-shadow(0 0 20px #ff0000)
+    drop-shadow(0 0 40px #ff0000)
+    drop-shadow(0 0 80px rgba(255,0,0,0.6));
+}
+
+/* Subtle breathing animation */
+@keyframes pulse{
+  0%,100% { transform:translate(-50%, -50%) scale(1); }
+  50% { transform:translate(-50%, -50%) scale(1.03); }
+}
+
+/* ===== CENTER GLASS CARD ===== */
+.card{
+  position:relative;
+  z-index:2;
+  width:420px;
+  max-width:90%;
+  margin:100px auto;
+  padding:45px 35px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 40px rgba(0,0,0,0.7);
+  text-align:center;
+}
+
+/* Heading */
+.card h2{
+  margin-bottom:25px;
+}
+
+/* Paragraph style */
+.card p{
+  line-height:1.8;
+  font-size:15px;
+  text-align:justify;
+  margin-bottom:20px;
+}
+
+/* Button */
+button{
+  padding:9px 25px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:red;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SMOOTH HEARTBEAT SVG ===== -->
+<svg class="bg-svg" viewBox="0 0 2000 400">
+  <path id="line"
+  d="
+  M0 200
+  C250 200 300 200 400 200
+  C450 200 480 260 520 260
+  C560 260 600 80 650 80
+  C700 80 750 300 820 300
+  C900 300 950 200 1100 200
+  C1300 200 1500 220 1700 210
+  C1850 205 1950 200 2000 200
+  " />
+</svg>
+
+<!-- ===== CONTENT CARD ===== -->
+<div class="card">
+  <h2>short replies do hurt a lot</h2>
+
+  <p>wifeyy ❤️🥺 shorry mera ye short reply karne ka habit
+  se mai samajhta hu ki mai clear bol rha hu per tumhe itna
+  pareshani hoti h uske wajah se 🥺 im really shorry mai aise short
+  replies dena nhi chahta hu 🥺 mere ko tumhe or overthinking nhi
+  karwana 🥺 mere ko bohot pasand hota h ki tum bolo or mai sunnu mere
+  ko bohot pasand bhi h🥺❤️ tum aies mat socha karo ki tum zyada bolti
+  ho wagera wagera 🥺sach toh ye h ki tum pura batati he nhi ho mere ko
+  pura sunna hota h 🥺 mai kabhi bore nhi hota hu tumhare aise sab kuch
+  batane se ❤️ mai or bhi zyada daar tak sunna chahta hu or sachi sununga
+  na mera pyara sa bacha 🥺❤️ sachi sahi se sununga ❤️ tum aise overthinking
+  mat kiya karo paglet 🥺❤️ mai hu na tumhare pass tum mere pass he toh 
+  free or comfortable ho kar baat kiya karo na wifey 🥺❤️ tumhara he toh
+  hu na 🥺 mat dara karo meri jaan ❤️ mai hamesha tumhare sath he hu mera
+  pyara sa bacha ❤️ mat kiya karo paglet overthinking im yours only yours ❤️
+  mat socho ki mere ko sab kuch batane se kuch hojayega wagera wagera
+  mat karo overthinking mera bacha ❤️</p>
+
+  <button onclick="location.href='page3.html'">Next</button>
+</div>
+
+</body>
+</html>

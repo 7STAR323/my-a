@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Page 4</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  color:white;
+  position:relative;
+}
+
+/* Moving red grid background */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:
+    linear-gradient(transparent 96%, rgba(255,0,0,0.4) 100%),
+    linear-gradient(90deg, transparent 96%, rgba(255,0,0,0.4) 100%);
+  background-size:40px 40px;
+  animation:gridMove 8s linear infinite;
+  opacity:0.15;
+}
+
+@keyframes gridMove{
+  from{transform:translate(0,0);}
+  to{transform:translate(-40px,-40px);}
+}
+
+/* Center Card */
+.card{
+  position:relative;
+  z-index:2;
+  width:420px;
+  padding:40px 35px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 50px rgba(0,0,0,0.8);
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.card p{
+  line-height:1.7;
+  font-size:14px;
+  opacity:0.9;
+}
+
+/* Button */
+button{
+  margin-top:20px;
+  padding:9px 25px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:red;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Floating hearts */
+.floating-heart{
+  position:fixed;
+  bottom:-20px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  opacity:0.6;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:0.7;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.4);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>what happend on your side and my side</h2>
+
+  <p>
+  tum naraz thi ki maine tumhe importance nhi diya
+  tumhe free time nhi diya tumhe yt insta kuch dekhne nhi diya
+  tumhe bohot overthinking hoti h mere harkaton se tum bohot
+  hurt thi mere attention chahiye tha nhi diya 
+  tumhe meri zarurat thi mai sath nhi tha tumhe pyar nhi de paya 
+  tumhari overthinking bhi samal nhi paya tumhe mana bhi nhi paya
+  tum bohot hurt thi ki mai aise kyu kar rha hu mai tumse pyar 
+  nhi karta hu kya wagera wagera mere ko frk nhi padta hoga
+  mai har baar wahi galti karunga tum thak gyi thi 
+  mera attention mang mang kar 
+  </p>
+
+  <p>
+  Tumhari side pe shayad hurt tha
+  Meri side pe shayad confusion tha 
+  Par dono side pe care tha ❤️
+  mai samajh nhi paya tumhe sahi se tum kya chahti ho wo nhi de paya
+  tum gussa thi naraz thi mai confusion mai ki tum kyu naraz ho ?
+  mere ko lagta h ki ek he topic h us kiliya he tum naraz ho per aisa nhi tha
+  maine try kara per mai fail ho gye tumhe manane mai tumhe hurt bhi
+  kardiya tha mai or zyada hurt ho gya ki tum mere wajah se tum or 
+  hurt ho karke mai tut jata hu ki tum mere wajah se or zyada hurt ho 
+  mai firse try karta hu fir fail kyuki mai jo kar rha tha wo reason tha he nhi
+  toh tumhe manana hua he kaha tha tumhe manata he nhi hu 
+  mere se galti hoti h ki maine tumhe had se zyada hurt kardiya ek choti
+  si chiz per, per nhi na reason alag hota h joki mai samajh nhi pata hu
+  </p>
+
+  <button onclick="location.href='page5.html'">Next →</button>
+
+</div>
+
+<script>
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "floating-heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  heart.style.fontSize = (14 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
